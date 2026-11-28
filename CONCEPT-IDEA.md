@@ -156,6 +156,8 @@ Previous reviewer: project owner (2026-10-31).
 
 **Owner decision, 2026-11-18 (not yet a reviewed concept revision):** v1 uses Google Forms, Google Sheets and Gmail with no paid Google Workspace subscription and no Google Apps Script, and the AI agent does the automation. This replaces the earlier rule that v1 does not include the agent. Details are in SPECIFICATION.md v0.3.2, which is a draft awaiting owner approval.
 
+**Owner decisions, 2026-11-23 and 2026-11-27 (not yet a reviewed concept revision):** the weekly sign-up form offers one choice per shift and role (for example pickups or meal serving), so the task caps above apply as role caps, and each choice also counts toward a shift block cap of 10 (7:30 a.m.) or 12 (11:00 a.m.). The form no longer asks for shift preferences; they stay in the volunteer database. Details are in SPECIFICATION.md v0.3.3, a draft awaiting owner approval.
+
 **Reviewer notes:**
 
 > Accounting, onboarding, privacy/retention, some schedule details, and the Squarespace integration method remain open for specification and planning; approval of this concept does not resolve them.
