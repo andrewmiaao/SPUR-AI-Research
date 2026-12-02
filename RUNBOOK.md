@@ -68,6 +68,8 @@ First do the waitlist-notice job. Then check that the target week's sign-ups hav
 
 ### Job: Tuesday sign-up email
 
+The form link in this email is pre-filled with the week's date: the form link + `?usp=pp_url&entry.<Form date field ID>=Saturday,+December+5` (Email setup row 10). The form's "Shift date" question then shows that Saturday. No connector can edit the form itself, so this is how the date changes each week (owner decision 2026-11-28). The Summary tab counts responses whose date differs from their week.
+
 1. Set Settings B8 to the target Saturday.
 2. Hold the whole batch, log one `held` row with the reason and flag it, if any of these is true: the video link is blank (FR-11); the Schedule has no task for the target week or any of its tasks has Ready not TRUE; the form link is blank; the recipient list is empty or can't be read.
 3. If not held and step 4 shows no `sent` row for this week's sign-up email, send one email with every volunteer address in BCC (test mode: to the test recipients only, with the count of volunteers it would have gone to). Log one row with the recipient count in the Note.
