@@ -1,6 +1,6 @@
 # RUNBOOK: Brooklyn Community Kitchen agent runs
 
-> **Status:** Draft, 2026-11-27, updated 2026-12-01 (backlog T-049, T-050). Covers the shift-response emails (Wednesday sign-up email, waitlist notices, Friday confirmation), withdrawals by reply and promotions. Donations are not written yet.
+> **Status:** Draft, 2026-11-27, updated 2026-12-01 (backlog T-049, T-050). Covers the shift-response emails (Wednesday sign-up email, waitlist notices, Friday confirmation), withdrawals by reply and promotions, and since 2026-12-01 Zeffy donations and expense checks (section 6).
 > **Schedule change, owner decision 2026-12-01:** the sign-up email moved from Tuesday to Wednesday (same 2:30 p.m.), sign-ups close Friday 6:00 p.m. instead of Thursday, and confirmations go Friday at about 6:30 p.m. instead of 9:00 a.m. The same day the workbook's 12 tabs were consolidated into 7 (section 2).
 > **Where it runs:** the owner's NYU school Google account (owner decision 2026-11-27). The workbook is "BCK operator workbook (M2 test, fictional data)" in the Drive folder "BCK M2 test build - fictional data only". Its ID is in the scheduled runs' prompts, not here.
 > **Email wording:** the email templates on the workbook's Setup tab (rows 56 to 63). All four emails use the owner's wording (2026-11-27 and 2026-11-28); the template notes list the small changes Claude made for the owner to check. Test mode is on until the owner turns it off.
@@ -15,7 +15,7 @@ All times are US Eastern and follow daylight saving. Cloud routines are set in U
 | Wednesday and Thursday, 9:00 a.m. and 6:00 p.m.; Friday 9:00 a.m. | Waitlist notices (FR-19) | 2026-11-27 twice a day; moved one day later on 2026-12-01 |
 | Friday 6:30 p.m. | Replies and promotions, waitlist notices still owed, then the Friday confirmation (FR-07), after the 6:00 p.m. close | 2026-12-01 (was Friday 9:00 a.m.) |
 
-Every run that does work first checks replies (withdrawals) and promotions.
+Every run that does work first checks replies (withdrawals) and promotions, and ends with Zeffy donations and expense checks (section 6).
 
 | Routine | Cron (UTC) | Fires at, Eastern |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ All three routines share one prompt, so any of them can do any job at its time. 
 
 ## 2. What the agent reads and writes
 
-The workbook has 7 tabs since 2026-12-01: Summary, Status, Volunteers (fictional), Setup and Logs, plus 'Saturday Shifts' (form responses) and Withdrawals, which are hidden because operators don't need them day to day. The tabs it replaced: Read me (now notes on Summary, column I), Settings, Schedule, Email setup and Email templates (now Setup), Run log and Email log (now Logs).
+The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (fictional), Setup, Logs, Finance and Expenses (the expense form's responses). Three are hidden because operators don't need them day to day: 'Saturday Shifts' (sign-up form responses), Withdrawals, and 'Expenses placeholder (fictional)' (the 5 test rows used to check the Finance formulas, kept for reference). The tabs it replaced: Read me (now notes on Summary, column I), Settings, Schedule, Email setup and Email templates (now Setup), Run log and Email log (now Logs).
 
 | Where | Read | Write |
 | --- | --- | --- |
@@ -40,7 +40,11 @@ The workbook has 7 tabs since 2026-12-01: Summary, Status, Volunteers (fictional
 | Logs H:S (email log) | Earlier sends, to avoid sending twice | One row per email attempted, in the first empty row (never "append", because the run log shares the tab) |
 | Logs A:F (run log) | | One row per run that did work, in the first empty row |
 | Withdrawals (hidden) | Recorded withdrawals | One row per clear cancellation reply |
-| Gmail | Only replies found by the search in "Job: replies" | Sends; labels handled replies `BCK-processed`; outside test mode, creates promotion drafts |
+| Setup A66:C91 (finance setup) | Categories and monthly budgets, Zeffy feed verified (B88) | Never |
+| Finance A1:H40 (report) | Check counts (rows 26 and 29 to 32) | Never (formulas) |
+| Finance K:R (donation ledger) | Zeffy references already recorded | One row per new Zeffy donation, in the first empty row |
+| Expenses | Rows behind any non-zero check | Never |
+| Gmail | Only messages found by the searches in "Job: replies" and "Job: donations" | Sends; labels handled replies `BCK-processed`; outside test mode, creates promotion drafts |
 
 ## 3. Procedure (the scheduled runs follow this exactly)
 
@@ -85,4 +89,34 @@ If the agent can't run, an operator can do the same from the workbook: filter St
 
 ## 5. Not covered yet
 
+Reimbursement tracking for operators who paid personally (the Finance tab only shows the month's total owed). Approval of expenses. Zeffy donations are recorded only Wednesday to Friday, when the routines run.
+
 Replies sent from the NYU account itself are skipped by `-from:me`, so test cancellations must be sent from the personal test address. Withdrawals sent as new emails rather than replies are not picked up. Promotion order (OQ-22) and approval (OQ-21) remain open. Notices for duplicate and late responses (OQ-21), failed-send retries (OQ-12), the summary tab's overdue-run warning (T-050), and checking the NYU account's sending limits (T-048).
+
+## 6. Accounting: expenses, budgets and Zeffy donations (owner decisions 2026-12-01)
+
+**Operators:** set each category's monthly budget on Setup (rows 68 to 85; blank means no budget, and the report leaves that category's budget columns blank, never $0; the total row's budget figures count only categories with a budget). Pick the month in Finance B2. To add a category, add it on Setup *and* as a choice on the expense form, with exactly the same text.
+
+### Job: donations (every run)
+
+Search Gmail for `from:zeffy.com -label:BCK-zeffy-done newer_than:30d`. Zeffy's account, welcome and marketing emails are labelled `BCK-zeffy-done` and skipped. For each donation notice, record amount, date, donor name, donor email and Zeffy's reference in the ledger (Finance K:R), skipping a reference that is already there. A notice whose amount, date or reference can't be read clearly is labelled `BCK-zeffy-review` and flagged, never guessed. No operator identity is stored, and the agent never emails a donor.
+
+**Not yet verified (T-027):** no donation has arrived at the NYU account yet, so the format of Zeffy's donation email is unknown. Until an operator compares the first recorded row with the Zeffy dashboard and sets Setup B88 to TRUE, the Finance tab shows donations as "not connected". It never shows $0. Check that Zeffy is set to email the organization for each new donation. **Fallback:** an operator exports payments from the Zeffy dashboard as CSV into a Drive folder (its ID goes in Setup B90) and asks the agent in a session to import it. The scheduled runs have no Drive connection.
+
+### Job: expense checks (every run)
+
+Read the check counts on the Finance tab: spending under a category not on the list (B26), no receipt (B29), possible duplicates (B30), dated in the future (B31), zero or negative (B32). Report the counts in the run log, and list the rows behind any count above 0 for an operator. The agent never edits expenses.
+
+### The expense form (built 2026-12-01)
+
+"BCK expense form (M2 test, fictional data)" in the Drive folder "BCK M2 test build - fictional data only"; its link is in Setup B87. It is linked to the workbook, and its response tab is named `Expenses` (the Finance formulas find it by that name, so don't rename it). Open to anyone with the link since 2026-12-01 (owner decision; the sign-up form's test copy was opened the same day). Respondents still have to sign in with a Google account because of the receipt upload, and each row records their email; editing the form stays owner-only. Tested 2026-12-01 with one fictional $1.00 'Food & groceries' expense (no receipt): it arrived as Expenses row 2 and in the Finance totals. Settings: verified email addresses collected (Google sign-in is required anyway because of the upload), editing after submit off. The questions follow the Expenses columns C to I, in this order:
+
+1. Date of expense (date, required)
+2. Amount (USD) (short answer, number greater than 0, required)
+3. Vendor or payee (short answer, required)
+4. Category (dropdown: the 8 categories on Setup, exact text, required)
+5. What was it for? (short answer, required)
+6. How was it paid? (multiple choice: Kitchen card; Kitchen bank transfer; Operator paid personally (reimburse me); Cash; required)
+7. Receipt (file upload, 1 file, images or PDF, up to 10 MB; optional, missing receipts are flagged)
+
+**Receipts:** optional on the form. Uploaded files are saved, untouched, in the Drive folder "BCK expense form (M2 test, fictional data) (File responses)", next to the form in the BCK test folder. The Expenses row holds a link to the file (column I). Deleting a response row does not delete the file, and the form keeps saving to that folder even if it is moved. An expense without a receipt is still recorded and counted in the "no receipt" check, so an operator can add one later by uploading it to that folder and pasting its link into column I.
