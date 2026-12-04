@@ -2,7 +2,7 @@
 
 > **Status:** Draft, 2026-11-27, updated 2026-12-01 (backlog T-049, T-050). Covers the shift-response emails (Wednesday sign-up email, waitlist notices, Friday confirmation), withdrawals by reply and promotions, and since 2026-12-01 Zeffy donations and expense checks (section 6).
 > **Schedule change, owner decision 2026-12-01:** the sign-up email moved from Tuesday to Wednesday (same 2:30 p.m.), sign-ups close Friday 6:00 p.m. instead of Thursday, and confirmations go Friday at about 6:30 p.m. instead of 9:00 a.m. The same day the workbook's 12 tabs were consolidated into 7 (section 2).
-> **Change pending, owner decisions 2026-12-02 (not yet built; the procedure below is still the old one):** sign-ups never close; an hourly run all week sends each new sign-up its confirmation or waitlist notice; every Saturday at 1:00 p.m. the week's responses, withdrawals and email-log rows are archived and then cleared; tasks, times and caps are fixed. Backlog T-053 to T-055.
+> **Change pending, owner decisions 2026-12-02 (not yet built; the procedure below is still the old one):** sign-ups never close; an hourly run all week sends each new sign-up its confirmation or waitlist notice; the week rolls over for new sign-ups every Saturday at 1:00 p.m., and the week's responses (with attendance), withdrawals and email-log rows are archived and then cleared after the shift (Sunday evening suggested; owner decision 2026-12-04); tasks, times and caps are fixed. Backlog T-053 to T-055.
 > **Where it runs:** the owner's NYU school Google account (owner decision 2026-11-27). The workbook is "BCK operator workbook (M2 test, fictional data)" in the Drive folder "BCK M2 test build - fictional data only". Its ID is in the scheduled runs' prompts, not here.
 > **Email wording:** the email templates on the workbook's Setup tab (rows 56 to 63). All four emails use the owner's wording (2026-11-27 and 2026-11-28); the template notes list the small changes Claude made for the owner to check. Test mode is on until the owner turns it off.
 
@@ -28,7 +28,7 @@ All three routines share one prompt, so any of them can do any job at its time. 
 
 ## 2. What the agent reads and writes
 
-The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (fictional), Setup, Logs, Finance and Expenses (the expense form's responses). Three are hidden because operators don't need them day to day: 'Saturday Shifts' (sign-up form responses), Withdrawals, and 'Expenses placeholder (fictional)' (the 5 test rows used to check the Finance formulas, kept for reference). The tabs it replaced: Read me (now notes on Summary, column I), Settings, Schedule, Email setup and Email templates (now Setup), Run log and Email log (now Logs).
+The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (fictional), Setup, Logs, Finance and Expenses (the expense form's responses). 'Saturday Shifts' (sign-up form responses) is visible again since 2026-12-04 so operators can mark attendance in its column I. Two are hidden because operators don't need them day to day: Withdrawals, and 'Expenses placeholder (fictional)' (the 5 test rows used to check the Finance formulas, kept for reference). The tabs it replaced: Read me (now notes on Summary, column I), Settings, Schedule, Email setup and Email templates (now Setup), Run log and Email log (now Logs).
 
 | Where | Read | Write |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (f
 | Volunteers (fictional) | Recipient list for the Wednesday email (stands in for the master profile tab until T-018) | Never |
 | Logs H:S (email log) | Earlier sends, to avoid sending twice | One row per email attempted, in the first empty row (never "append", because the run log shares the tab) |
 | Logs A:F (run log) | | One row per run that did work, in the first empty row |
+| 'Saturday Shifts' column I (Attendance) | Nothing | Never: operators mark it after the shift (FR-20). The weekly reset (T-055) copies it with each response |
 | Withdrawals (hidden) | Recorded withdrawals | One row per clear cancellation reply |
 | Setup A66:C91 (finance setup) | Categories and monthly budgets, Zeffy feed verified (B88) | Never |
 | Finance A1:H40 (report) | Check counts (rows 26 and 29 to 32) | Never (formulas) |

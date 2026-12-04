@@ -19,7 +19,7 @@
         <p class="eyebrow">Brooklyn Community Kitchen · Board guide</p>
         <h1>Working with the kitchen's AI assistant</h1>
         <p class="lede">The assistant (an AI agent called Claude) does the routine weekly work: volunteer emails, cancellations, donation records and spending checks. The board stays in charge. You approve anything unusual and check what it did. This page shows how.</p>
-        <p class="status"><strong>Status as of December 2, 2026:</strong> this is a test build. The workbook holds made-up volunteers only, and <em>test mode</em> is on, so every email goes to the project owner's test addresses, never to volunteers. The changes decided on December 2 (sign-ups that stay open, a weekly reset, and confirmations within about an hour) are still being built. Until they're done, the test build works the old way.</p>
+        <p class="status"><strong>Status as of December 4, 2026:</strong> this is a test build. The workbook holds made-up volunteers only, and <em>test mode</em> is on, so every email goes to the project owner's test addresses, never to volunteers. The changes decided on December 2 (sign-ups that stay open, a weekly reset, and confirmations within about an hour) are still being built. Until they're done, the test build works the old way. Attendance tracking (added December 4) is in the test workbook now.</p>
       </header>
 
       <main>
@@ -68,7 +68,19 @@
             <li>
               <span class="when">Sat 1:00 p.m.</span>
               <div>
-                <p><span class="tag agent">Agent</span><strong>Weekly reset.</strong> It copies the week's sign-ups, cancellations and email records into an archive, then clears them so the workbook starts fresh. Anyone who signs up after 1:00 p.m. is signing up for next Saturday.</p>
+                <p><span class="tag agent">Agent</span>Anyone who signs up from now on is signing up for next Saturday.</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Saturday, after the shift</span>
+              <div>
+                <p><span class="tag you">You</span><strong>Mark attendance.</strong> The board tracks who came, not the assistant. For each confirmed volunteer, mark Attended, No-show or Withdrew on the sign-up responses tab (see "Mark who came" below).</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Sunday evening</span>
+              <div>
+                <p><span class="tag agent">Agent</span><strong>Weekly reset.</strong> It copies the week's sign-ups (with your attendance marks), cancellations and email records into an archive, then clears them so the workbook starts fresh. The exact time is still being set.</p>
               </div>
             </li>
           </ol>
@@ -91,6 +103,23 @@
             <div class="ask">
               <p class="ask-label">Or ask the assistant</p>
               <p class="prompt"><q>Show me who is active and who is waitlisted for this Saturday, by shift. Don't change anything.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-attend" data-label="Mark who came">
+            <h3>Mark who came to the shift</h3>
+            <p class="where">Workbook → 'Saturday Shifts' tab, column I (Attendance) · counts on the Summary tab</p>
+            <p>Attendance is tracked by the board. The assistant never fills it in or changes it, and the sign-up form doesn't touch it.</p>
+            <ol>
+              <li>After the shift, open <strong>'Saturday Shifts'</strong>, the tab where sign-ups arrive. Check <strong>Status</strong> (same row number) to see who was active for this Saturday.</li>
+              <li>For each active volunteer, pick <strong>Attended</strong>, <strong>No-show</strong> or <strong>Withdrew</strong> from the dropdown in column I. Leave it blank if you don't know yet: blank means "not marked", never "no-show".</li>
+              <li>Type only in column I on that tab. Don't edit, sort or delete the other columns or any rows.</li>
+              <li>Check <strong>Summary</strong>, "Attendance by shift block": "Not marked" should reach <strong>0</strong>, and "Marked but not active (check)" should be <strong>0</strong>. If it isn't, a mark went on a waitlisted, withdrawn or duplicate row.</li>
+              <li>Mark everyone before the Sunday reset, so the archive keeps a complete record.</li>
+            </ol>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>For Saturday, December 5, list the active volunteers whose attendance isn't marked yet, by shift. Don't change anything.</q><button class="copy" type="button">Copy</button></p>
             </div>
           </section>
 
