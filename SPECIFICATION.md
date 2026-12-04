@@ -8,7 +8,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `Draft` v0.3.7, awaiting owner approval. v0.2.5 was the last approved content (project owner, 2026-11-13 and 2026-11-18); open questions and implementation gates remain open. |
+| Status | `Draft` v0.3.8, awaiting owner approval. v0.2.5 was the last approved content (project owner, 2026-11-13 and 2026-11-18); open questions and implementation gates remain open. |
 | Concept doc | [CONCEPT-IDEA.md](./CONCEPT-IDEA.md) |
 | Author | Project owner with AI drafting assistance |
 | Reviewer(s) | Project owner |
@@ -33,6 +33,8 @@ The first release is an operational tool for the five operating board members an
 **Owner decisions, 2026-12-02 (sign-up flow, not yet built):** (1) Sign-ups never close; the Friday 6:00 p.m. close and the `late` status are dropped. (2) Every Saturday at 1:00 p.m. Eastern the week rolls over: the agent copies the week's sign-up responses, withdrawals and email-log rows to an archive, then clears them, and responses after 1:00 p.m. count for the next Saturday. (3) Each new sign-up gets its confirmation (active) or waitlist notice within about an hour, from an hourly scheduled run all week (no Apps Script). (4) Tasks, times and caps are the same every week. (5) Board members reach the agent through a shared claude.ai chat page that answers from a **snapshot** of the workbook stored in the page itself (owner decision, 2026-12-04): the board's Claude account needs no Google account, no connectors and no access to the workbook or Drive. The snapshot (Summary, Status, Volunteers, Logs, Finance, Expenses and the three form links; not the test-recipient addresses or the expense submitter's email) is written only by the owner's account; board viewers can read it but not change it. It is as fresh as its last refresh, which the page shows. The board uses one Claude account the owner creates with a placeholder email; the owner tested it with a free Claude account on 2026-12-04 and reported that it worked; several board members sharing one Claude login may conflict with Claude's consumer terms (owner to check; fallback: one account each). Sends and changes still go through the owner's Claude account. With real data, the snapshot holds volunteer contact details on Anthropic's artifact store, so it falls under OQ-07. The form, workbook and volunteer email stay on the owner's NYU account. Requirements below that mention the Friday close, the `late` status or Friday confirmations are superseded by this and are to be re-specified (backlog T-053 to T-055).
 
 **Owner decisions, 2026-12-04 (attendance; built in the M2 test workbook the same day):** the board records whether each signed-up volunteer came, in an Attendance column (I) on the sign-up responses tab, as a dropdown of `Attended`, `No-show` or `Withdrew`; a blank cell means not marked yet and never counts as a no-show. The Summary tab counts attendance per shift block for the week. The week still rolls over for new sign-ups at Saturday 1:00 p.m., but the archive-and-clear of decision (2) above moves later (Sunday evening is the suggested time, to be set in T-055) so the board can mark the 12:30–2:00 p.m. shift; the archive keeps the Attendance column with each response. This moves attendance tracking out of `Later` (US-08, FR-20).
+
+**Owner decisions, 2026-12-04 (donations and the board chat's copy):** (1) Recording Zeffy donations (FR-08) is paused, because Zeffy's emails go to the owner's school inbox, not the kitchen's. The scheduled runs no longer read Zeffy email and their Gmail labels were removed; the donation ledger and Setup B88 stay, so the Finance tab shows donations as "not connected", never $0. It resumes when the project moves to the kitchen's own email account. (2) The hourly run (T-053) ends by refreshing the board chat's copy of the workbook. A one-time cloud routine showed on 2026-12-04 that a scheduled run can write the chat page's data store.
 
 **Agent operating limits.** These limits are part of the requirements, not preferences:
 
@@ -480,7 +482,9 @@ The project does not build or redesign the existing Squarespace website. The ope
 
 **Revision 0.3.7 (draft, awaiting owner approval):** Records the owner's decisions dated 2026-12-02 on the sign-up flow and board access (section 1.1): no close, a weekly archive-then-clear rollover at Saturday 1:00 p.m., confirmations or waitlist notices within about an hour from hourly runs, a fixed weekly schedule, and a read-only board chat page on claude.ai. FR-07 and the section 8 schedule are marked superseded and still need rewriting; OQ-07 (retention) stays open, so the archive keeps the cleared rows.
 
-**Verdict:** `v0.3.7 is a draft awaiting owner approval. v0.2.5 was approved (2026-11-13 and 2026-11-18); implementation readiness remains open`
+**Revision 0.3.8 (draft, awaiting owner approval):** Records the owner's decisions dated 2026-12-04 (section 1.1): FR-08 (Zeffy donations) is paused until the move to the kitchen's own email account, and the hourly run refreshes the board chat's copy of the workbook.
+
+**Verdict:** `v0.3.8 is a draft awaiting owner approval. v0.2.5 was approved (2026-11-13 and 2026-11-18); implementation readiness remains open`
 
 **Reviewer notes:**
 

@@ -1,6 +1,6 @@
 # RUNBOOK: Brooklyn Community Kitchen agent runs
 
-> **Status:** Draft, 2026-11-27, updated 2026-12-01 (backlog T-049, T-050). Covers the shift-response emails (Wednesday sign-up email, waitlist notices, Friday confirmation), withdrawals by reply and promotions, and since 2026-12-01 Zeffy donations and expense checks (section 6).
+> **Status:** Draft, 2026-11-27, updated 2026-12-01 (backlog T-049, T-050). Covers the shift-response emails (Wednesday sign-up email, waitlist notices, Friday confirmation), withdrawals by reply and promotions, and since 2026-12-01 expense checks (section 6). Recording Zeffy donations is paused since 2026-12-04.
 > **Schedule change, owner decision 2026-12-01:** the sign-up email moved from Tuesday to Wednesday (same 2:30 p.m.), sign-ups close Friday 6:00 p.m. instead of Thursday, and confirmations go Friday at about 6:30 p.m. instead of 9:00 a.m. The same day the workbook's 12 tabs were consolidated into 7 (section 2).
 > **Change pending, owner decisions 2026-12-02 (not yet built; the procedure below is still the old one):** sign-ups never close; an hourly run all week sends each new sign-up its confirmation or waitlist notice; the week rolls over for new sign-ups every Saturday at 1:00 p.m., and the week's responses (with attendance), withdrawals and email-log rows are archived and then cleared after the shift (Sunday evening suggested; owner decision 2026-12-04); tasks, times and caps are fixed. Backlog T-053 to T-055.
 > **Where it runs:** the owner's NYU school Google account (owner decision 2026-11-27). The workbook is "BCK operator workbook (M2 test, fictional data)" in the Drive folder "BCK M2 test build - fictional data only". Its ID is in the scheduled runs' prompts, not here.
@@ -16,7 +16,7 @@ All times are US Eastern and follow daylight saving. Cloud routines are set in U
 | Wednesday and Thursday, 9:00 a.m. and 6:00 p.m.; Friday 9:00 a.m. | Waitlist notices (FR-19) | 2026-11-27 twice a day; moved one day later on 2026-12-01 |
 | Friday 6:30 p.m. | Replies and promotions, waitlist notices still owed, then the Friday confirmation (FR-07), after the 6:00 p.m. close | 2026-12-01 (was Friday 9:00 a.m.) |
 
-Every run that does work first checks replies (withdrawals) and promotions, and ends with Zeffy donations and expense checks (section 6).
+Every run that does work first checks replies (withdrawals) and promotions, and ends with expense checks (section 6).
 
 | Routine | Cron (UTC) | Fires at, Eastern |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (f
 | Withdrawals (hidden) | Recorded withdrawals | One row per clear cancellation reply |
 | Setup A66:C91 (finance setup) | Categories and monthly budgets, Zeffy feed verified (B88) | Never |
 | Finance A1:H40 (report) | Check counts (rows 26 and 29 to 32) | Never (formulas) |
-| Finance K:R (donation ledger) | Zeffy references already recorded | One row per new Zeffy donation, in the first empty row |
+| Finance K:R (donation ledger) | Zeffy references already recorded | Nothing while donations are paused (since 2026-12-04) |
 | Expenses | Rows behind any non-zero check | Never |
 | Gmail | Only messages found by the searches in "Job: replies" and "Job: donations" | Sends; labels handled replies `BCK-processed`; outside test mode, creates promotion drafts |
 
@@ -93,23 +93,21 @@ If the agent can't run, an operator can do the same from the workbook: filter St
 
 ## 4a. Board chat snapshot (owner decision 2026-12-04)
 
-The board's chat page ("Ask the kitchen assistant", T-056) has no Google access. It answers from a snapshot that the owner's account writes into the page's data store, one document per section under `snapshot/`: `summary`, `status`, `volunteers`, `logs`, `finance`, `expenses`, `links`, and `meta` (field `takenAt`, which the page shows as "Workbook data as of …"). Each section document has `takenAt`, `source` and `text` (tab-separated rows). Leave out the test-recipient addresses on Setup and the submitter email column on Expenses. Write `meta` last, after every section succeeded; if any section fails, leave `meta` unchanged so the page keeps showing the older time rather than a mixed snapshot as new. Every write needs the document's current version. A scheduled cloud routine can write these documents: on 2026-12-04 a one-time routine wrote, read back and deleted a test document with the built-in ArtifactData tool (`set`, `get`, `delete`, each with the page's URL, `collection` and `doc_id`; the first write needed one identical retry after an auto-mode classifier notice, so the run must retry once and log a second refusal as a failure). How often it is refreshed is not decided (T-056).
+The board's chat page ("Ask the kitchen assistant", T-056) has no Google access. It answers from a snapshot that the owner's account writes into the page's data store, one document per section under `snapshot/`: `summary`, `status`, `volunteers`, `logs`, `finance`, `expenses`, `links`, and `meta` (field `takenAt`, which the page shows as "Workbook data as of …"). Each section document has `takenAt`, `source` and `text` (tab-separated rows). Leave out the test-recipient addresses on Setup and the submitter email column on Expenses. Write `meta` last, after every section succeeded; if any section fails, leave `meta` unchanged so the page keeps showing the older time rather than a mixed snapshot as new. Every write needs the document's current version. A scheduled cloud routine can write these documents: on 2026-12-04 a one-time routine wrote, read back and deleted a test document with the built-in ArtifactData tool (`set`, `get`, `delete`, each with the page's URL, `collection` and `doc_id`; the first write needed one identical retry after an auto-mode classifier notice, so the run must retry once and log a second refusal as a failure). Owner decision 2026-12-04: the hourly run (T-053) refreshes it at the end of each run; until that run is built, it is refreshed by asking Claude in an owner session.
 
 ## 5. Not covered yet
 
-Reimbursement tracking for operators who paid personally (the Finance tab only shows the month's total owed). Approval of expenses. Zeffy donations are recorded only Wednesday to Friday, when the routines run.
+Reimbursement tracking for operators who paid personally (the Finance tab only shows the month's total owed). Approval of expenses. Zeffy donations are not recorded (paused 2026-12-04, T-027).
 
 Replies sent from the NYU account itself are skipped by `-from:me`, so test cancellations must be sent from the personal test address. Withdrawals sent as new emails rather than replies are not picked up. Promotion order (OQ-22) and approval (OQ-21) remain open. Notices for duplicate and late responses (OQ-21), failed-send retries (OQ-12), the summary tab's overdue-run warning (T-050), and checking the NYU account's sending limits (T-048).
 
-## 6. Accounting: expenses, budgets and Zeffy donations (owner decisions 2026-12-01)
+## 6. Accounting: expenses and budgets (owner decisions 2026-12-01; donations paused 2026-12-04)
 
 **Operators:** set each category's monthly budget on Setup (rows 68 to 85; blank means no budget, and the report leaves that category's budget columns blank, never $0; the total row's budget figures count only categories with a budget). Pick the month in Finance B2. To add a category, add it on Setup *and* as a choice on the expense form, with exactly the same text.
 
-### Job: donations (every run)
+### Donations: paused (owner decision 2026-12-04)
 
-Search Gmail for `from:zeffy.com -label:BCK-zeffy-done newer_than:30d`. Zeffy's account, welcome and marketing emails are labelled `BCK-zeffy-done` and skipped. For each donation notice, record amount, date, donor name, donor email and Zeffy's reference in the ledger (Finance K:R), skipping a reference that is already there. A notice whose amount, date or reference can't be read clearly is labelled `BCK-zeffy-review` and flagged, never guessed. No operator identity is stored, and the agent never emails a donor.
-
-**Not yet verified (T-027):** no donation has arrived at the NYU account yet, so the format of Zeffy's donation email is unknown. Until an operator compares the first recorded row with the Zeffy dashboard and sets Setup B88 to TRUE, the Finance tab shows donations as "not connected". It never shows $0. Check that Zeffy is set to email the organization for each new donation. **Fallback:** an operator exports payments from the Zeffy dashboard as CSV into a Drive folder (its ID goes in Setup B90) and asks the agent in a session to import it. The scheduled runs have no Drive connection.
+The scheduled runs no longer read Zeffy email, because Zeffy's emails were going to the owner's school inbox; the Gmail labels `BCK-zeffy-done` and `BCK-zeffy-review` were deleted (the emails themselves were kept). The donation ledger (Finance K:R) stays empty and Setup B88 stays FALSE, so the Finance tab shows donations as "not connected", never $0. To resume on the kitchen's own email account (backlog T-027): point Zeffy's notification emails there, put the job back in the routines (its wording is in this file's git history before 2026-12-04), and check the first recorded donation against the Zeffy dashboard before setting B88 to TRUE.
 
 ### Job: expense checks (every run)
 
