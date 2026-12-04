@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Board guide: how the Brooklyn Community Kitchen board works with the AI assistant.">
+    <title>Board guide: working with the AI assistant | Brooklyn Community Kitchen</title>
+    <link rel="stylesheet" href="board.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <nav aria-label="Board pages">
+        <a href="./" aria-current="page">Board guide</a>
+        <a href="assistant.html">What the assistant can and can't do</a>
+        <a href="https://claude.ai/artifact/C3TAgWaANzhuSRjnSqbYdC" target="_blank" rel="noopener" data-chat-link>Ask the assistant ↗</a>
+      </nav>
+
+      <header>
+        <p class="eyebrow">Brooklyn Community Kitchen · Board guide</p>
+        <h1>Working with the kitchen's AI assistant</h1>
+        <p class="lede">The assistant (an AI agent called Claude) does the routine weekly work: volunteer emails, cancellations, donation records and spending checks. The board stays in charge. You approve anything unusual and check what it did. This page shows how.</p>
+        <p class="status"><strong>Status as of December 2, 2026:</strong> this is a test build. The workbook holds made-up volunteers only, and <em>test mode</em> is on, so every email goes to the project owner's test addresses, never to volunteers. The changes decided on December 2 (sign-ups that stay open, a weekly reset, and confirmations within about an hour) are still being built. Until they're done, the test build works the old way.</p>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="parts-h">
+          <h2 id="parts-h">How it fits together</h2>
+          <div class="parts">
+            <div class="part">
+              <h3>The sign-up form</h3>
+              <p>Volunteers pick one shift and role for the coming Saturday.</p>
+            </div>
+            <div class="part">
+              <h3>The operator workbook</h3>
+              <p>One Google Sheet that only operators can open.</p>
+            </div>
+            <div class="part">
+              <h3>The AI assistant</h3>
+              <p>Checks in every hour and works whenever someone asks it to. It sends emails, records what it did, and flags anything it isn't sure about.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="week-h">
+          <h2 id="week-h">A normal week</h2>
+          <p>Saturday's tasks, times and caps are the same every week, so there's nothing to set up. Sign-ups never close. A volunteer can sign up any time until the shift, and once a shift is full they go on its waitlist. All times are New York time.</p>
+          <ol class="timeline">
+            <li>
+              <span class="when">Every hour, all week</span>
+              <div>
+                <p><span class="tag agent">Agent</span>Emails each new volunteer: a confirmation if they got a place, or a waitlist notice with their position. They usually hear back within an hour of signing up.</p>
+                <p><span class="tag agent">Agent</span>Also records cancellations that come in as replies, drafts "a spot opened" emails, records donations and checks expenses.</p>
+                <p><span class="tag you">You</span>Approve any drafts waiting in Gmail.</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Wed 2:30 p.m.</span>
+              <div>
+                <p><span class="tag agent">Agent</span>Sends the sign-up email to every volunteer (BCC), with the form already set to Saturday's date. If something doesn't look right, it holds the email and flags it instead of sending.</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Saturday morning</span>
+              <div>
+                <p><span class="tag you">You</span>The <strong>Status</strong> tab, filtered to "active", is the list for today's shift.</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Sat 1:00 p.m.</span>
+              <div>
+                <p><span class="tag agent">Agent</span><strong>Weekly reset.</strong> It copies the week's sign-ups, cancellations and email records into an archive, then clears them so the workbook starts fresh. Anyone who signs up after 1:00 p.m. is signing up for next Saturday.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="card" aria-labelledby="tasks-h">
+          <h2 id="tasks-h">What do you need to do?</h2>
+          <p>Pick a task to see where to go, the steps, and what to ask the assistant if you'd rather it did the work.</p>
+          <div class="picker" role="group" aria-label="Tasks" hidden></div>
+          <p class="sr-only" aria-live="polite" id="task-announce"></p>
+
+          <section class="task" id="t-check" data-label="See who's signed up">
+            <h3>See who's signed up this week</h3>
+            <p class="where">Workbook → Summary tab, then Status tab</p>
+            <ol>
+              <li>Open <strong>Summary</strong>. It shows each shift's and role's places taken, places left, the waitlist, and when the assistant last ran.</li>
+              <li>The "checks" on Summary should all read <strong>0</strong>. Anything else needs a look.</li>
+              <li>For names, open <strong>Status</strong> and filter by status (active, waitlisted, withdrawn, duplicate).</li>
+            </ol>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>Show me who is active and who is waitlisted for this Saturday, by shift. Don't change anything.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-flag" data-label="Something was flagged">
+            <h3>Deal with something the assistant flagged</h3>
+            <p class="where">Workbook → Logs tab (the run log on the left, the email log on the right)</p>
+            <ol>
+              <li>Each run that does something writes one row. Look for "completed with issues" or "failed", and read the "needs an operator" note.</li>
+              <li>The usual reasons are a held sign-up email, a failed send, a reply that isn't clearly a cancellation, or an expense check that isn't 0.</li>
+              <li>Fix the cause in the workbook, or ask the assistant to explain the row. <strong>Failed emails are not retried automatically</strong>, so decide whether to resend one.</li>
+            </ol>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>Explain the latest run on the Logs tab that says "needs an operator", and tell me what I should do about it.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-promo" data-label="Approve a 'spot opened' email">
+            <h3>Approve a "spot opened" email</h3>
+            <p class="where">Gmail → Drafts, on the account the kitchen's emails are sent from</p>
+            <ol>
+              <li>When someone cancels and a waitlisted volunteer moves up, the assistant saves a draft. It <strong>never sends these itself</strong>.</li>
+              <li>Check the draft against the Status tab: right person, right Saturday, right shift.</li>
+              <li>If it's right, press Send. If not, delete it and tell the assistant what was wrong.</li>
+            </ol>
+            <p class="note">Send drafts promptly, because the volunteer needs time to plan. The board hasn't yet settled who should move up first when a place opens, so check that the draft looks fair.</p>
+          </section>
+
+          <section class="task" id="t-cancel" data-label="A volunteer cancels">
+            <h3>A volunteer wants to cancel</h3>
+            <p class="where">Usually nothing to do</p>
+            <ol>
+              <li>Volunteers cancel by <strong>replying</strong> to their confirmation or waitlist email. The assistant records clear cancellations within the hour, and the place is freed straight away.</li>
+              <li>If they cancel some other way (a new email, a text, in person), the assistant won't see it. Ask it to record the cancellation, or do it yourself on the hidden Withdrawals tab (View → Hidden sheets).</li>
+              <li>A reply that isn't clearly a cancellation is flagged for you, never guessed.</li>
+            </ol>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>Alex Rivera told me by text that they can't make this Saturday. Record the withdrawal and tell me who moves up. Draft the email but don't send it.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-profile" data-label="Update a volunteer">
+            <h3>Update a volunteer's details</h3>
+            <p class="where">Workbook → Volunteers tab</p>
+            <ol>
+              <li>Edit the row directly. Operators are the only people who change volunteer profiles.</li>
+              <li>The public form <strong>never</strong> changes this tab, so a new phone number on a sign-up doesn't update the profile until an operator copies it across.</li>
+              <li>The assistant changes a profile only when an operator tells it to.</li>
+            </ol>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>On the Volunteers tab, update Sam Okafor's phone number to the one on their latest sign-up. Show me the row before and after.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-email" data-label="Emails and wording">
+            <h3>Send a one-off email, or change the standard wording</h3>
+            <p class="where">Workbook → Setup tab, the email templates</p>
+            <ol>
+              <li><strong>Standard wording:</strong> edit the subject or body on Setup. Keep placeholders such as <code>{first_name}</code> and <code>{week}</code> exactly as written.</li>
+              <li>Set <strong>Approved</strong> to Yes only after the board has read it. With test mode off, an unapproved template is held, not sent.</li>
+              <li><strong>One-off emails</strong> (a changed start time, a cancelled Saturday) need an operator's go-ahead. Ask the assistant for a draft and read it before saying "send".</li>
+            </ol>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>Draft an email to everyone confirmed for this Saturday, saying the morning start moves to 8:00 a.m. Show me the draft and the recipient count. Don't send it until I say so.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-shifts" data-label="Change a shift or cap">
+            <h3>Change a shift, time or cap</h3>
+            <p class="where">Workbook → Setup tab, the schedule table on the right · rarely needed</p>
+            <ol>
+              <li>The schedule is the same every week, so change it only when the board decides to.</li>
+              <li>Edit the task's time or cap, and check that it still shows <strong>Ready</strong> = TRUE.</li>
+              <li>If you add or rename a role, the sign-up form's choices must change too. The assistant can't edit the form, so ask the project owner.</li>
+            </ol>
+          </section>
+
+          <section class="task" id="t-expense" data-label="Record an expense">
+            <h3>Record an expense or receipt</h3>
+            <p class="where">The BCK expense form (its link is on the Setup tab) → the Expenses tab</p>
+            <ol>
+              <li>Fill in the expense form: date, amount, vendor, category, what it was for, how it was paid, and the receipt if you have one. You'll be asked to sign in to Google because of the receipt upload.</li>
+              <li>No receipt yet? Submit anyway. It shows up in the "no receipt" check until someone adds one.</li>
+              <li>Don't rename the <strong>Expenses</strong> tab. The finance formulas look for that exact name.</li>
+            </ol>
+            <p class="note">Paid out of your own pocket? Choose "Operator paid personally". The Finance tab shows the month's total owed. Paying people back isn't tracked yet.</p>
+          </section>
+
+          <section class="task" id="t-finance" data-label="Budget and donations">
+            <h3>Check the budget and donations</h3>
+            <p class="where">Workbook → Finance tab; budgets on the Setup tab</p>
+            <ol>
+              <li>Pick the month at the top of <strong>Finance</strong>. You'll see spending by category against budget, donations, and the spending checks.</li>
+              <li>Set or change monthly budgets on <strong>Setup</strong>. Leave a budget blank for "no budget". It shows as blank, never $0.</li>
+              <li>To add a category, add it on Setup <em>and</em> as a choice on the expense form, with exactly the same wording.</li>
+            </ol>
+            <p class="note">Donations from Zeffy show as <strong>"not connected"</strong> until an operator checks the first recorded donation against the Zeffy dashboard. Until then, a blank isn't $0.</p>
+            <div class="ask">
+              <p class="ask-label">Or ask the assistant</p>
+              <p class="prompt"><q>Summarize November's spending by category against budget, and list any expenses behind a check that isn't 0.</q><button class="copy" type="button">Copy</button></p>
+            </div>
+          </section>
+
+          <section class="task" id="t-down" data-label="The assistant didn't run">
+            <h3>The assistant didn't run</h3>
+            <p class="where">Summary tab shows the last run time · Logs tab shows what happened</p>
+            <ol>
+              <li>Sign-ups are still safe: caps and the waitlist order are workbook formulas, not the assistant.</li>
+              <li>Tell the project owner. The assistant usually catches up at its next run without sending anything twice, because it checks the email log first.</li>
+              <li>If an email must go now, send it by hand: filter Status, copy the wording from Setup, send it from the kitchen's sending account, and add a row to the email log on the Logs tab.</li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="card" aria-labelledby="ask-h">
+          <h2 id="ask-h">How to ask the assistant</h2>
+          <p>Talk to it like a careful new helper who knows the workbook well but wasn't in the room. A good request has four parts:</p>
+          <ol class="recipe">
+            <li><strong>Who or what:</strong> the volunteer, the tab, the expense</li>
+            <li><strong>Which Saturday or month:</strong> "Saturday, December 5", not "next week"</li>
+            <li><strong>The result you want:</strong> a list, an explanation, a draft</li>
+            <li><strong>How far to go:</strong> "just show me", "draft, don't send"</li>
+          </ol>
+          <div class="compare">
+            <div class="vague">
+              <p>Vague</p>
+              <p>"Sort out the waitlist."</p>
+            </div>
+            <div class="clear">
+              <p>Clear</p>
+              <p>"For Saturday, December 5, list who's on the 11:00 a.m. waitlist in order, and tell me if anyone should have moved up."</p>
+            </div>
+          </div>
+
+          <div class="reach">
+            <h3>Where to ask</h3>
+            <p>The board has its own chat page with the assistant, on Claude.</p>
+            <ol>
+              <li><strong>Once (being set up):</strong> the kitchen gets a Claude account on its Brooklyn Community Kitchen Gmail address, with Google Sheets and Google Drive connected in Claude's settings.</li>
+              <li>Sign in to claude.ai with the kitchen's account, open the chat page, type your request, and read the answer.</li>
+              <li>The chat can read the workbook, find the kitchen's forms and files in Drive, explain what it finds, and draft emails and changes for you to copy. Anything that <strong>sends</strong> an email or <strong>changes</strong> the workbook still goes to the project owner, whose Claude account runs the kitchen's assistant. Ask the chat to "write this up for the project owner".</li>
+            </ol>
+            <a class="button-link" href="https://claude.ai/artifact/C3TAgWaANzhuSRjnSqbYdC" target="_blank" rel="noopener" data-chat-link>Open the board chat ↗</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var tasks = Array.prototype.slice.call(document.querySelectorAll(".task"));
+        var picker = document.querySelector(".picker");
+        var announce = document.getElementById("task-announce");
+        var buttons = [];
+
+        function show(id) {
+          tasks.forEach(function (t) { t.hidden = t.id !== id; });
+          buttons.forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.dataset.target === id));
+          });
+          announce.textContent = "Showing: " + document.getElementById(id).querySelector("h3").textContent;
+        }
+
+        tasks.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = t.dataset.label;
+          b.dataset.target = t.id;
+          b.addEventListener("click", function () { show(t.id); });
+          picker.appendChild(b);
+          buttons.push(b);
+        });
+
+        picker.hidden = false;
+        show(tasks[0].id);
+
+        document.querySelectorAll(".copy").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var text = btn.parentNode.querySelector("q").textContent;
+            function done(msg) {
+              btn.textContent = msg;
+              setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+            }
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(text).then(
+                function () { done("Copied"); },
+                function () { done("Select and copy"); }
+              );
+            } else {
+              done("Select and copy");
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

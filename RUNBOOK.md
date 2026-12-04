@@ -2,6 +2,7 @@
 
 > **Status:** Draft, 2026-11-27, updated 2026-12-01 (backlog T-049, T-050). Covers the shift-response emails (Wednesday sign-up email, waitlist notices, Friday confirmation), withdrawals by reply and promotions, and since 2026-12-01 Zeffy donations and expense checks (section 6).
 > **Schedule change, owner decision 2026-12-01:** the sign-up email moved from Tuesday to Wednesday (same 2:30 p.m.), sign-ups close Friday 6:00 p.m. instead of Thursday, and confirmations go Friday at about 6:30 p.m. instead of 9:00 a.m. The same day the workbook's 12 tabs were consolidated into 7 (section 2).
+> **Change pending, owner decisions 2026-12-02 (not yet built; the procedure below is still the old one):** sign-ups never close; an hourly run all week sends each new sign-up its confirmation or waitlist notice; every Saturday at 1:00 p.m. the week's responses, withdrawals and email-log rows are archived and then cleared; tasks, times and caps are fixed. Backlog T-053 to T-055.
 > **Where it runs:** the owner's NYU school Google account (owner decision 2026-11-27). The workbook is "BCK operator workbook (M2 test, fictional data)" in the Drive folder "BCK M2 test build - fictional data only". Its ID is in the scheduled runs' prompts, not here.
 > **Email wording:** the email templates on the workbook's Setup tab (rows 56 to 63). All four emails use the owner's wording (2026-11-27 and 2026-11-28); the template notes list the small changes Claude made for the owner to check. Test mode is on until the owner turns it off.
 
@@ -32,7 +33,7 @@ The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (f
 | Where | Read | Write |
 | --- | --- | --- |
 | Setup A1:D40 | Block caps, sign-ups close (B6 = days before Saturday, 1 = Friday; B7 = time), the form choice table | B8 (week shown on Summary), on the Wednesday run only |
-| Setup A44:C53 (email setup) | Test mode, test recipients, test limit, form link, video link, kitchen name and address, form date field | Never |
+| Setup A44:C53 (email setup) | Test mode, test recipients, test limit, form link, kitchen name and address, form date field (the video link in row 49 is no longer used) | Never |
 | Setup A57:F63 (email templates) | Subject, body and Approved for each type | Never |
 | Setup H:N (schedule) | The week's tasks and the Ready column (M) | Never |
 | Status | Every response's status, week, shift and role, waitlist position, name and email | Never (formulas) |
@@ -52,7 +53,7 @@ The workbook has 7 visible tabs since 2026-12-01: Summary, Status, Volunteers (f
 2. **Read the settings and the log.** Read the email setup, email templates and email log, and Status rows 2 to 501 (stop at the first empty timestamp). If any of these can't be read, write a Run log row with result "failed", send nothing, and stop.
 3. **Work out the week.** The target week is the coming Saturday (Wednesday + 3 days, Friday + 1 day), written like the Status tab's week (for example `Sat 12/5/2026`).
 4. **Never send the same email twice.** An email is already done if the Email log has a row with the same type, week and volunteer email (plus the same response timestamp for waitlist notices and confirmations) whose Result begins `sent`. A row whose Result is `failed` is not retried automatically: list it under "needs an operator" (OQ-12 is open).
-5. **Build each email** from its template, replacing `{first_name}` (first word of the name), `{week}` (for example "December 5"), `{shift}`, `{waitlist_position}`, `{form_link}`, `{video_link}`, `{close_time}` (for example "Friday, December 4 at 6:00 p.m."), `{kitchen_name}` and `{kitchen_address}`. Plain text only.
+5. **Build each email** from its template, replacing `{first_name}` (first word of the name), `{week}` (for example "December 5"), `{shift}`, `{waitlist_position}`, `{form_link}`, `{close_time}` (for example "Friday, December 4 at 6:00 p.m."), `{kitchen_name}` and `{kitchen_address}`. Plain text only.
 6. **Test mode or real.**
    - Test mode TRUE: send to the test recipients only, never to the volunteer address. Start the subject with `[TEST] `, or `[TEST - wording not approved] ` if the template isn't approved. Add a last line to the body: "Test mode: this would have gone to {volunteer email}." After the test limit is reached in a run, log further emails as `not sent (test limit)`.
    - Test mode FALSE: send only if the template's Approved is `Yes`; otherwise log `held: wording not approved` and list it under "needs an operator".
@@ -77,10 +78,12 @@ Runs at 6:30 p.m., after the 6:00 p.m. close. First do the waitlist-notice job. 
 
 ### Job: Wednesday sign-up email
 
+Since 2026-12-02 the email (owner's wording, shortened by the owner) has the form link, one waitlist sentence and the close time; there is no "Quick Details" list and no conduct video link, so a blank video link no longer holds the batch.
+
 The form link in this email is pre-filled with the week's date: the form link + `?usp=pp_url&entry.<Form date field ID>=Saturday,+December+5` (email setup row 53). The form's "Shift date" question then shows that Saturday. No connector can edit the form itself, so this is how the date changes each week (owner decision 2026-11-28). The Summary tab counts responses whose date differs from their week.
 
 1. Set Setup B8 to the target Saturday.
-2. Hold the whole batch, log one `held` row with the reason and flag it, if any of these is true: the video link is blank (FR-11); the schedule (Setup H:N) has no task for the target week or any of its tasks has Ready not TRUE; the form link is blank; the recipient list is empty or can't be read.
+2. Hold the whole batch, log one `held` row with the reason and flag it, if any of these is true: the schedule (Setup H:N) has no task for the target week or any of its tasks has Ready not TRUE; the form link is blank; the recipient list is empty or can't be read.
 3. If not held and step 4 shows no `sent` row for this week's sign-up email, send one email with every volunteer address in BCC (test mode: to the test recipients only, with the count of volunteers it would have gone to). Log one row with the recipient count in the Note.
 
 ## 4. Doing it by hand
