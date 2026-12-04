@@ -91,6 +91,10 @@ The form link in this email is pre-filled with the week's date: the form link + 
 
 If the agent can't run, an operator can do the same from the workbook: filter Status by week and status, copy the template from the Setup tab, send from the NYU Gmail account, and add an email log row (Logs H:S) for each email. To see the hidden tabs, use View > Hidden sheets. The form is opened and closed by hand (no connector can do it).
 
+## 4a. Board chat snapshot (owner decision 2026-12-04)
+
+The board's chat page ("Ask the kitchen assistant", T-056) has no Google access. It answers from a snapshot that the owner's account writes into the page's data store, one document per section under `snapshot/`: `summary`, `status`, `volunteers`, `logs`, `finance`, `expenses`, `links`, and `meta` (field `takenAt`, which the page shows as "Workbook data as of …"). Each section document has `takenAt`, `source` and `text` (tab-separated rows). Leave out the test-recipient addresses on Setup and the submitter email column on Expenses. Write `meta` last, after every section succeeded; if any section fails, leave `meta` unchanged so the page keeps showing the older time rather than a mixed snapshot as new. Every write needs the document's current version. How often it is refreshed is not decided (T-056).
+
 ## 5. Not covered yet
 
 Reimbursement tracking for operators who paid personally (the Finance tab only shows the month's total owed). Approval of expenses. Zeffy donations are recorded only Wednesday to Friday, when the routines run.
