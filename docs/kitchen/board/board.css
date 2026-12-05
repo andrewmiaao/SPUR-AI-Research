@@ -118,6 +118,7 @@ p { margin: 0.5rem 0 0; }
 }
 
 .button-link:hover { background: var(--green-dark); }
+.sign-in-note { margin: 0.6rem 0 0; }
 
 /* How it fits together */
 .parts {
