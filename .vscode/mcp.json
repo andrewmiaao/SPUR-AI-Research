@@ -12,43 +12,63 @@
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/"
     },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
     "tavily": {
       "type": "http",
       "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=${input:tavily-api-key}"
     },
     "memory": {
       "type": "stdio",
-      "command": "npx",
+      "command": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin/npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-memory"
-      ]
+      ],
+      "env": {
+        "PATH": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin:${env:PATH}"
+      }
     },
     "sequentialthinking": {
       "type": "stdio",
-      "command": "npx",
+      "command": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin/npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-sequential-thinking"
-      ]
+      ],
+      "env": {
+        "PATH": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin:${env:PATH}"
+      }
     },
     "filesystem": {
       "type": "stdio",
-      "command": "npx",
+      "command": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin/npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem",
         "${workspaceFolder}"
       ],
-      "cwd": "${workspaceFolder}"
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PATH": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin:${env:PATH}"
+      }
     },
     "playwright": {
       "type": "stdio",
-      "command": "npx",
+      "command": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin/npx",
       "args": [
         "-y",
         "@playwright/mcp@latest"
-      ]
+      ],
+      "env": {
+        "PATH": "${userHome}/.local/opt/node-v24.22.1-darwin-arm64/bin:${env:PATH}"
+      }
     }
   }
 }
